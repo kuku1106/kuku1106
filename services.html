@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>契链服务 - 契链科技</title>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: rgba(26, 26, 36, 0.7);
+      --bg-footer: #1a1a24;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent-blue: #00d4ff;
+      --accent-purple: #a855f7;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --glow-blue: rgba(0, 212, 255, 0.4);
+      --glow-purple: rgba(168, 85, 247, 0.4);
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-blur: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 15, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+      border-radius: 1px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-blue);
+      text-shadow: 0 0 10px var(--accent-blue);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: var(--accent-blue);
+      text-shadow: 0 0 10px var(--accent-blue);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 2rem 3rem;
+      margin-top: 80px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, rgba(0, 212, 255, 0.15) 0%, transparent 60%);
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        opacity: 0.6;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+
+    .hero-particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-particles .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      border-radius: 50%;
+      animation: floatParticle 6s ease-in-out infinite;
+    }
+
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+        transform: translateY(80vh) scale(1);
+      }
+
+      90% {
+        opacity: 1;
+        transform: translateY(10vh) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-10vh) scale(0);
+      }
+    }
+
+    .hero-ring {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(0, 212, 255, 0.1);
+      border-radius: 50%;
+      animation: rotateRing 20s linear infinite;
+    }
+
+    .hero-ring:nth-child(2) {
+      width: 800px;
+      height: 800px;
+      animation-duration: 30s;
+      animation-direction: reverse;
+      border-color: rgba(168, 85, 247, 0.08);
+    }
+
+    @keyframes rotateRing {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 800px;
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-blue) 40%, var(--accent-purple) 70%, var(--text-primary) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+      animation: gradientText 3s ease-in-out infinite, titleGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes gradientText {
+
+      0%,
+      100% {
+        background-position: 0% center;
+      }
+
+      50% {
+        background-position: 100% center;
+      }
+    }
+
+    @keyframes titleGlow {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.3));
+      }
+
+      50% {
+        filter: drop-shadow(0 0 40px rgba(168, 85, 247, 0.5));
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeInUp 1s ease-out 0.3s forwards;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 5rem 0;
+      background: var(--bg-secondary);
+    }
+
+    .section-header {
+      width: 1200px;
+      max-width: calc(100% + 4rem);
+      margin: 0 -2rem 4rem;
+      padding: 0 2rem;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      letter-spacing: 0.2em;
+    }
+
+    .content-card {
+      width: 1200px;
+      max-width: calc(100% + 4rem);
+      margin: 0 -2rem;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 3rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .content-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .content-card:hover::before {
+      opacity: 1;
+    }
+
+    .content-card:hover {
+      border-color: rgba(0, 212, 255, 0.4);
+      box-shadow: 0 0 50px rgba(0, 212, 255, 0.15), 0 10px 40px rgba(0, 0, 0, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .content-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .content-card h3::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
+      border-radius: 2px;
+    }
+
+    .content-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .content-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .feature-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .feature-card:hover {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 40px var(--glow-blue), 0 12px 40px rgba(0, 0, 0, 0.3);
+      transform: translateY(-8px);
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.4s ease;
+    }
+
+    .feature-card:hover .feature-header {
+      transform: translateX(5px);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      border-radius: 16px;
+      color: var(--accent-blue);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-icon::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px var(--glow-blue);
+    }
+
+    .feature-card:hover .feature-icon::before {
+      left: 100%;
+    }
+
+    .feature-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .feature-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1;
+    }
+
+    .feature-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    footer {
+      background: var(--bg-footer);
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-blue);
+    }
+
+    .footer-contact {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      line-height: 1.8;
+    }
+
+    .footer-copyright {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.75rem;
+    }
+
+    .footer-wechat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-wechat-title {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .footer-qrcode {
+      width: 100px;
+      height: 100px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1.5rem;
+      }
+
+      .nav-links a {
+        font-size: 0.875rem;
+      }
+
+      .hero {
+        padding: 3rem 2rem;
+      }
+
+      .hero-title {
+        font-size: 1.75rem;
+      }
+
+      .content-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer-left {
+        align-items: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+
+      .footer-right {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="hero-demo.html" class="nav-logo">
+        <img src="logo.png" alt="契链科技">
+      </a>
+      <ul class="nav-links">
+        <li><a href="hero-demo.html">网站首页</a></li>
+        <li><a href="#" class="active">契链服务</a></li>
+        <li><a href="#">小金蝉债权</a></li>
+        <li><a href="#">版权存证</a></li>
+        <li><a href="news.html">新闻动态</a></li>
+        <li><a href="about.html">关于我们</a></li>
+        <li><a href="join.html">加入我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-particles">
+      <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+      <div class="particle" style="left: 20%; animation-delay: 1s;"></div>
+      <div class="particle" style="left: 35%; animation-delay: 2s;"></div>
+      <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+      <div class="particle" style="left: 65%; animation-delay: 1.5s;"></div>
+      <div class="particle" style="left: 80%; animation-delay: 2.5s;"></div>
+      <div class="particle" style="left: 90%; animation-delay: 0.5s;"></div>
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title">契链服务</h1>
+      <p class="hero-subtitle">透明开放、安全可信的链式电子公证体系，为您提供专业的电子公证服务</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">契链e证</h2>
+        <span class="section-subtitle">QLEN Services</span>
+      </div>
+
+      <div class="content-card">
+        <h3>契链e证</h3>
+        <p>
+          契链科技致力于建设一套透明开放、安全可信的链式电子公证体系——契链e证（QLEN）。契链e证（QLEN）以透明、开放、安全、可信为原则，利用哈希链技术，通过共信机制，打造出一种全新的互联网基础设施，为用户提供电子信息存证、验证以及时间戳在内的电子公证服务。
+        </p>
+        <p>契链e证是契链电子公证的简称，英文缩写：QLEN(QiLian Electronic Notarization)。契链e证是以契链为核心，以开放共享为宗旨，提供电子公证服务的共享平台。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">背景介绍</h2>
+        <span class="section-subtitle">Background</span>
+      </div>
+
+      <div class="content-card">
+        <h3>凭证的重要性</h3>
+        <p>
+          在生活中，我们会拥有和接触到各种各样的凭证，比如：各类专业技术资格证书、毕业证书、学位证书、成绩单、结婚证书、离婚证书、医院诊断证明、珠宝鉴定报告、公司离职证明、软件著作权证、借条、律师函、审计报告、微信截图、舞蹈等级证书、奖状、荣誉证书、通话录音、委托书、银行资信证明、推荐信等等。凭证是一个信息载体，作用是将签发时刻的信息跨时空传递给应用方，以帮助应用方判断当事主体所声称的内容是否与签发时刻的事实相符。
+        </p>
+
+        <h3>信息真伪校验的发展</h3>
+        <p>
+          如何保障凭证信息从签发者到应用方传递的真实和完整，是一个永远都在不断探索的课题。信息真伪的校验从信息诞生那一天起就开始了，为了保障信息的真实性，从古至今涌现出花样繁多的手段，比如在古代有虎符、笔迹、画押、手印、密押、背书、水印等；现代有复写、存根、纹理、激光、热敏、温敏等等；到了信息时代有信息加密、摘要验证、电子签名、硬件加密等。
+        </p>
+
+        <h3>防伪与伪造的博弈</h3>
+        <p>道高一尺魔高一丈，伪造与防伪就像自然界中的猎物和猎手一样在不断进化之中，很难找到一个一劳永逸或者终极方案彻底解决信任问题。而且，防伪手段越复杂，防伪和验证成本就越高，信息传递的流畅度就越低。</p>
+
+        <h3>公证机制的诞生</h3>
+        <p>
+          在使用技术手段防伪的同时，我们人类创造了另外一种基于权威机构证明的信息验证机制——公证，由公证机构对信息内容做见证，出具公证证书，应用方将来基于对公证机构的权威的信任，从而信任由其背书的公证信息内容的真实性。公证的本质是将纯粹基于对技术手段的信任转变为基于公众和权威的信任，优点是不再纠缠于防伪技术的攻防演进。
+        </p>
+
+        <h3>传统公证的缺点</h3>
+        <p>
+          但在互联网非常发达的今天，传统公证有着许多显而易见的缺点。比如，公证过程由公证员人工参与，存在较大的主观性，缺乏客观统一的处理流程；公证过程以线下手工为主，效率低、成本高、周期长、信息化不彻底，难以适应电子信息的公证，难以满足互联网应用场景；传统公证是基于对权威机构的信誉来建立信任的，这是存在着道德风险的，既存在内容被篡改也存在机密内容被泄露的风险；目前公证主要为司法场景服务，应用面较窄。
+        </p>
+
+        <h3>电子化发展趋势</h3>
+        <p>
+          随着信息化的不断深入，我们的凭证无论是制作还是使用都在向电子化方向发展，现阶段的一个典型流程是：制作一份电子文档，打印出证件，然后签章防伪，用户保存这份纸质的原件，在办理业务时，用户拍照或柜台扫描转换为电子图片，人工识别或后台AI提取信息到原签发机构比对。这个过程存在诸多问题：效率低、成本高、误差大、流程冗长、签发机构需要配置验证接口。
+        </p>
+
+        <h3>纸质媒介的弊端</h3>
+        <p>从上面的流程可以看出，其实纸质媒介在这个流程中并未提供太多价值，反而中断了电子信息化流程，降低了信息传递的效率，增加了丢失、损坏、伪造的风险，同时通过电子到纸质再到电子的传递过程，信息真实性特征信号发生了衰减。</p>
+
+        <h3>电子信息的挑战</h3>
+        <p>
+          所以，最高效的做法是去掉打印纸质的环节，证件以电子形式制作签发，使用时用户直接提交电子证件，这样流程简洁、效率高、信号无衰减。但是，电子信息比纸质证书更容易拷贝和伪造。为此，诞生了许多解决电子信息真实性和完整性的方案：加密、消息认证、电子签名等，同时为这些方案配套设计许多的算法：对称加密、非对称加密、签名算法等。这些基本都是基于密码技术，无论是对称加密还是非对称加密，都存在一个密码保管的问题，即使是证书也存在证书申请和管理的问题。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">契链方案</h2>
+        <span class="section-subtitle">Solution</span>
+      </div>
+
+      <div class="content-card">
+        <h3>契链电子公证方案</h3>
+        <p>
+          最终，契链提出公证模式与电子技术相结合的契链电子公证方案，成为解决这些问题的最理想方案：签发机构制作好电子凭证的同时将凭证哈希值公证到契链，应用时，用户直接提交电子凭证，应用系统利用电子凭证哈希值到契链验证，就可以确认用户提交的电子凭证真伪。
+        </p>
+
+        <h3>契链方案的优点</h3>
+        <p>
+          相较于传统公证和技术防伪，契链电子公证方案具有较多显著的优点：该方案流程简单，签发和验证的都是电子凭证，删除了低效的纸质环节，保证信号特征在传递过程中无衰减；管理方便，除了电子凭证，并无其他伴生信息需要参与者创建或保留，无证书、无密钥；客观公正，哈希值的公证基于公开的算法，人工无法干预；应用面广，只要是电子信息，不分领域、不分格式、不分大小，都可以进行公证和验证；信息传递通畅，过程实时高效，非常适合互联网应用场景。
+        </p>
+
+        <h3>契链方案的价值</h3>
+        <p>
+          契链电子公证为参与各方都带来了巨大的价值。首先，对签发机构来说，不用制作纸质凭证，不用再绞尽脑汁搞防伪设计，不用参与打假，不用再提供验证接口，完全做到签后不管。其次，对用户来说，不用再保管纸质证书，不用担心丢失、损坏和老化，不用担心自己正版被别人盗版所侵害。最后，对于凭证应用机构来说，不用再人工进行真伪校验，也不需要设计复杂的AI系统来对内容进行提取和分析，简化了验证流程，方便和规范对凭证的管理和凭证内容提取操作。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">契链特点</h2>
+        <span class="section-subtitle">Features</span>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+            </div>
+            <h4 class="feature-title">通用</h4>
+          </div>
+          <p class="feature-desc">契链是以电子信息为关注对象，电子信息不限应用领域、不限信息类型、不限文件大小，具有很强的普适性。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </div>
+            <h4 class="feature-title">简单</h4>
+          </div>
+          <p class="feature-desc">契链是利用信息哈希来保证电子信息从签发到应用的一致性，无需复杂的业务处理环节，因此，提交信息哈希即完成公证。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <h4 class="feature-title">高效</h4>
+          </div>
+          <p class="feature-desc">契链为了适应互联网大规模、高并发的应用场景，设计中心写入、分布验证业务处理模式，提高了公证与验证效率。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <h4 class="feature-title">透明</h4>
+          </div>
+          <p class="feature-desc">契链将构建原理、应用算法和链上的所有数据都对外公开，所有的过程和数据都是可验证的，通过透明度提升信任度。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+              </svg>
+            </div>
+            <h4 class="feature-title">可信</h4>
+          </div>
+          <p class="feature-desc">契链采用共信机制将所有数据置于参与者的监督之中，信任不再简单地依赖技术，而是将技术与公信力有机结合，让公证变得极度可信。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                <path
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7" />
+              </svg>
+            </div>
+            <h4 class="feature-title">开放</h4>
+          </div>
+          <p class="feature-desc">契链向所有人开放，除了在中心创建节点需要身份认证以外，任何其他基于契链的应用都可以畅通无阻的访问契链的所有数据和接口，无需认证。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">应用场景</h2>
+        <span class="section-subtitle">Application</span>
+      </div>
+
+      <div class="content-card">
+        <h3>证书验证</h3>
+        <p>包括对各种证书、证明的验证，如：各类专业技术资格证书、毕业证书、学位证书、成绩单等；</p>
+
+        <h3>原创保护</h3>
+        <p>提供对原创内容的时间和内容证明，实现对原创成果的保护，如：拍摄的照片、原创的音乐、设计的商标等；</p>
+
+        <h3>三方公证</h3>
+        <p>一般是对双方达成的协议进行第三方公证，如：合同、委托、遗嘱、借条、字据等；</p>
+
+        <h3>证据留存</h3>
+        <p>对将来可能会用于证明的材料进行时间和内容的固定，如：文字、图像、图像、声音、视频、各种软件应用截屏等；</p>
+
+        <h3>内容见证</h3>
+        <p>作为第三方来证实曾经发出过的信息内容，如：通知、公告、声明、启事、函件、承诺等；</p>
+
+        <h3>时序证明</h3>
+        <p>利用节点的时间和先后顺序来证明事件发生的次序，如：时间戳、排队、溯源等；</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-left">
+        <div class="footer-links">
+          <a href="#">契链e证</a>
+          <span>|</span>
+          <a href="#">服务协议</a>
+          <span>|</span>
+          <a href="#">隐私协议</a>
+        </div>
+        <div class="footer-contact">
+          <p></p>热线: 400-612-2019</p>
+          <p>深圳市福田区福田街道岗厦社区彩田路3069号星河世纪A栋2615</p>
+        </div>
+        <div class="footer-copyright">
+          <p>© 2019-2026 契链科技（深圳）有限公司 版权所有</p>
+          <p>粤公网安备44030502005401号 粤ICP备20043043号-2</p>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div class="footer-wechat">
+          <span class="footer-wechat-title">官方微信</span>
+          <img src="qilian.jpg" alt="官方微信二维码" class="footer-qrcode">
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

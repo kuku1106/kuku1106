@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新闻动态 - 契链科技</title>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: rgba(26, 26, 36, 0.7);
+      --bg-footer: #1a1a24;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent-blue: #00d4ff;
+      --accent-purple: #a855f7;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --glow-blue: rgba(0, 212, 255, 0.4);
+      --glow-purple: rgba(168, 85, 247, 0.4);
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-blur: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 15, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+      border-radius: 1px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-blue);
+      text-shadow: 0 0 10px var(--accent-blue);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: var(--accent-blue);
+      text-shadow: 0 0 10px var(--accent-blue);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+      border-radius: 1px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 2rem 3rem;
+      margin-top: 80px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, rgba(0, 212, 255, 0.15) 0%, transparent 60%);
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+
+    .hero-ring {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(0, 212, 255, 0.1);
+      border-radius: 50%;
+      animation: rotateRing 20s linear infinite;
+    }
+
+    .hero-ring:nth-child(2) {
+      width: 800px;
+      height: 800px;
+      animation-duration: 30s;
+      animation-direction: reverse;
+      border-color: rgba(168, 85, 247, 0.08);
+    }
+
+    @keyframes rotateRing {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 800px;
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-blue) 40%, var(--accent-purple) 70%, var(--text-primary) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+      animation: gradientText 3s ease-in-out infinite, titleGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes gradientText {
+      0%, 100% {
+        background-position: 0% center;
+      }
+      50% {
+        background-position: 100% center;
+      }
+    }
+
+    @keyframes titleGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.3));
+      }
+      50% {
+        filter: drop-shadow(0 0 40px rgba(168, 85, 247, 0.5));
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeInUp 1s ease-out 0.3s forwards;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 5rem 0;
+      background: var(--bg-secondary);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      letter-spacing: 0.2em;
+    }
+
+    /* Timeline Styles */
+    .timeline {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 4rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content {
+      margin-right: calc(50% + 2rem);
+      text-align: right;
+    }
+
+    .timeline-item:nth-child(even) .timeline-content {
+      margin-left: calc(50% + 2rem);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      background: var(--accent-blue);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 4px solid var(--bg-secondary);
+      box-shadow: 0 0 20px var(--glow-blue);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .timeline-item:hover .timeline-dot {
+      transform: translate(-50%, -50%) scale(1.3);
+      box-shadow: 0 0 30px var(--glow-blue);
+    }
+
+    .timeline-year {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      border: 2px solid var(--accent-blue);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+      z-index: 1;
+    }
+
+    .timeline-content {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 480px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .timeline-item:hover .timeline-content::before {
+      transform: scaleX(1);
+    }
+
+    .timeline-item:hover .timeline-content {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 40px var(--glow-blue), 0 10px 40px rgba(0, 0, 0, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .timeline-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+      flex-grow: 0;
+      min-width: 100px;
+      gap: 0.5rem;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-info {
+      align-items: flex-start;
+      order: 1;
+    }
+
+    .timeline-item:nth-child(even) .timeline-info {
+      align-items: flex-end;
+      order: 2;
+    }
+
+    .timeline-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .icon-flag {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .icon-patent {
+      background: linear-gradient(135deg, #a855f7, #9333ea);
+    }
+
+    .icon-dev {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+
+    .icon-company {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+
+    .timeline-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .timeline-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-desc {
+      flex: 1;
+      order: 2;
+      text-align: left;
+    }
+
+    .timeline-item:nth-child(even) .timeline-desc {
+      order: 1;
+    }
+
+    .timeline-description {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* News Card Section */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .news-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .news-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .news-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .news-card:hover {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 40px var(--glow-blue), 0 10px 40px rgba(0, 0, 0, 0.3);
+      transform: translateY(-8px);
+    }
+
+    .news-date {
+      font-size: 0.875rem;
+      color: var(--accent-blue);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .news-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .news-excerpt {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-top: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .read-more:hover {
+      color: var(--accent-purple);
+      gap: 1rem;
+    }
+
+    footer {
+      background: var(--bg-footer);
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-blue);
+    }
+
+    .footer-contact {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      line-height: 1.8;
+    }
+
+    .footer-copyright {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.75rem;
+    }
+
+    .footer-wechat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-wechat-title {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .footer-qrcode {
+      width: 100px;
+      height: 100px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1.5rem;
+      }
+
+      .nav-links a {
+        font-size: 0.875rem;
+      }
+
+      .hero {
+        padding: 3rem 2rem;
+      }
+
+      .hero-title {
+        font-size: 1.75rem;
+      }
+
+      .timeline::before {
+        left: 30px;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content,
+      .timeline-item:nth-child(even) .timeline-content {
+        margin-left: 70px;
+        margin-right: 0;
+        text-align: left;
+      }
+
+      .timeline-dot {
+        left: 30px;
+        transform: translateY(-50%);
+      }
+
+      .timeline-item:hover .timeline-dot {
+        transform: translateY(-50%) scale(1.3);
+      }
+
+      .timeline-year {
+        left: 30px;
+        transform: translateX(-50%);
+        font-size: 1rem;
+        padding: 0.25rem 1rem;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-icon {
+        margin-left: 0;
+      }
+
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer-left {
+        align-items: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+
+      .footer-right {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="hero-demo.html" class="nav-logo">
+        <img src="logo.png" alt="契链科技">
+      </a>
+      <ul class="nav-links">
+        <li><a href="hero-demo.html">网站首页</a></li>
+        <li><a href="services.html">契链服务</a></li>
+        <li><a href="#">小金蝉债权</a></li>
+        <li><a href="#">版权存证</a></li>
+        <li><a href="news.html" class="active">新闻动态</a></li>
+        <li><a href="about.html">关于我们</a></li>
+        <li><a href="join.html">加入我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">新闻动态</h1>
+      <p class="hero-subtitle">追踪契链科技发展历程，见证区块链电子公证的创新之路</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">发展历程</h2>
+        <span class="section-subtitle">DEVELOPMENT HISTORY</span>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">2020</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-info">
+              <div class="timeline-icon icon-flag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <path d="M4 15s1-1 4-1 5 2 5 2 4-1 4-1V3s-1 1-4 1-5-2-5-2-4 1-4 1z"></path>
+                  <line x1="4" y1="22" x2="4" y2="15"></line>
+                </svg>
+              </div>
+              <h3 class="timeline-title">网站上线</h3>
+              <div class="timeline-date">2020年05月01日</div>
+            </div>
+            <div class="timeline-desc">
+              <p class="timeline-description">恭喜公司网站正式上线，克服疫情带来的诸多不便，公司同仁潜心研发，网站的上线代表公司进入新的里程碑，将从纯内部研发过度到向外部提供服务阶段。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2020</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-desc">
+              <p class="timeline-description">恭喜公司申请的三项发明专利初审全部通过，感谢研发人员在百忙之中抽出时间参与专利申请工作，坚信公司在技术的驱动下能够更加稳健的前行。</p>
+            </div>
+            <div class="timeline-info">
+              <div class="timeline-icon icon-patent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 16v-4"></path>
+                  <path d="M12 8h.01"></path>
+                </svg>
+              </div>
+              <h3 class="timeline-title">专利申请</h3>
+              <div class="timeline-date">2020年03月26日</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2020</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-info">
+              <div class="timeline-icon icon-dev">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </div>
+              <h3 class="timeline-title">原型开发</h3>
+              <div class="timeline-date">2020年01月19日</div>
+            </div>
+            <div class="timeline-desc">
+              <p class="timeline-description">经过研发人员夜以继日的工作，公司三大核心系统完成了原型设计和开发，感谢他们为公司所做的努力，相信他们一定能够再接再厉，早日完成正式版本的发布和上线。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2019</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-desc">
+              <p class="timeline-description">经过紧张筹备，契链科技（深圳）有限公司终于正式成立了，公司将以电子公证为核心，以建立共信网络为宗旨，推动人类活动与网络更深度的融合。</p>
+            </div>
+            <div class="timeline-info">
+              <div class="timeline-icon icon-company">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                  <path d="M12 16v-4"></path>
+                  <path d="M12 8h.01"></path>
+                </svg>
+              </div>
+              <h3 class="timeline-title">公司创建</h3>
+              <div class="timeline-date">2019年11月15日</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">最新资讯</h2>
+        <span class="section-subtitle">LATEST NEWS</span>
+      </div>
+
+      <div class="news-grid">
+        <div class="news-card">
+          <div class="news-date">2024年01月15日</div>
+          <h3 class="news-title">契链e证平台完成重大升级，新增多项核心功能</h3>
+          <p class="news-excerpt">契链e证平台近日完成了重大版本升级，新增了智能合约存证、批量验证等多项核心功能，大幅提升了平台的处理能力和用户体验。</p>
+          <a href="#" class="read-more">阅读更多 →</a>
+        </div>
+
+        <div class="news-card">
+          <div class="news-date">2023年12月20日</div>
+          <h3 class="news-title">契链科技与多家金融机构达成战略合作</h3>
+          <p class="news-excerpt">近日，契链科技与多家知名金融机构签署战略合作协议，共同推动区块链技术在金融领域的应用与发展。</p>
+          <a href="#" class="read-more">阅读更多 →</a>
+        </div>
+
+        <div class="news-card">
+          <div class="news-date">2023年11月08日</div>
+          <h3 class="news-title">契链科技荣获"区块链创新企业"称号</h3>
+          <p class="news-excerpt">在2023年度区块链行业峰会上，契链科技凭借在电子公证领域的创新实践，荣获"区块链创新企业"荣誉称号。</p>
+          <a href="#" class="read-more">阅读更多 →</a>
+        </div>
+
+        <div class="news-card">
+          <div class="news-date">2023年10月15日</div>
+          <h3 class="news-title">新版契链e证API接口正式开放</h3>
+          <p class="news-excerpt">契链科技宣布正式开放新版API接口，开发者可以更便捷地集成契链e证服务，助力业务创新发展。</p>
+          <a href="#" class="read-more">阅读更多 →</a>
+        </div>
+
+        <div class="news-card">
+          <div class="news-date">2023年09月28日</div>
+          <h3 class="news-title">契链科技参加深圳国际金融科技博览会</h3>
+          <p class="news-excerpt">契链科技受邀参加2023深圳国际金融科技博览会，展示了最新的电子公证解决方案，获得广泛关注。</p>
+          <a href="#" class="read-more">阅读更多 →</a>
+        </div>
+
+        <div class="news-card">
+          <div class="news-date">2023年08月20日</div>
+          <h3 class="news-title">存证数量突破百万，契链e证持续领跑行业</h3>
+          <p class="news-excerpt">截至目前，契链e证平台累计存证数量已突破百万大关，继续保持行业领先地位，为用户提供安全可靠的电子公证服务。</p>
+          <a href="#" class="read-more">阅读更多 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-left">
+        <div class="footer-links">
+          <a href="#">契链e证</a>
+          <span>|</span>
+          <a href="#">服务协议</a>
+          <span>|</span>
+          <a href="#">隐私协议</a>
+        </div>
+        <div class="footer-contact">
+          <p>热线: 400-612-2019</p>
+          <p>深圳市福田区福田街道岗厦社区彩田路3069号星河世纪A栋2615</p>
+        </div>
+        <div class="footer-copyright">
+          <p>© 2019-2026 契链科技（深圳）有限公司 版权所有</p>
+          <p>粤公网安备44030502005401号 粤ICP备20043043号-2</p>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div class="footer-wechat">
+          <span class="footer-wechat-title">官方微信</span>
+          <img src="qilian.jpg" alt="官方微信二维码" class="footer-qrcode">
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

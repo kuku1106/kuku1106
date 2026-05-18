@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>契链科技 - 区块链可信存证平台</title>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: rgba(26, 26, 36, 0.6);
+      --bg-footer: #1a1a24;
+      --accent-blue: #00d4ff;
+      --accent-purple: #a855f7;
+      --accent-cyan: #22d3ee;
+      --text-primary: #ffffff;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --glow-blue: rgba(0, 212, 255, 0.5);
+      --glow-purple: rgba(168, 85, 247, 0.5);
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-blur: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      position: relative;
+      flex: 1;
+      min-height: 100vh;
+      background: var(--bg-primary);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 导航栏 */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 15, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+      border-radius: 1px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-blue);
+      text-shadow: 0 0 10px var(--accent-blue);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: var(--accent-blue);
+      text-shadow: 0 0 10px var(--accent-blue);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+      border-radius: 1px;
+    }
+
+    .hero-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #blockchainCanvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, transparent 0%, var(--bg-primary) 70%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 3rem;
+    }
+
+    .logo {
+      max-width: 80px;
+      max-height: 60px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 15px var(--glow-blue));
+    }
+
+    .logo-text {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.15em;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .title-line {
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .title-highlight {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    .title-divider {
+      color: var(--accent-blue);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 4rem;
+      line-height: 1.8;
+    }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      min-width: 150px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .stat-card:hover::before {
+      left: 100%;
+    }
+
+    .stat-card:hover {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 40px var(--glow-blue), 0 8px 32px rgba(0, 0, 0, 0.3);
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 60px;
+      background: var(--border-color);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      position: relative;
+      padding: 1rem 2.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+      color: var(--bg-primary);
+      box-shadow: 0 4px 20px var(--glow-blue);
+      position: relative;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      transform: translateX(100%);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 30px var(--glow-blue), 0 0 60px var(--glow-purple);
+    }
+
+    .btn-secondary {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 30px var(--glow-blue);
+      background: rgba(0, 212, 255, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .btn-icon {
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-primary:hover .btn-icon {
+      transform: translateX(8px);
+    }
+
+    footer {
+      background: var(--bg-footer);
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .footer-right {
+      align-items: flex-end;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-blue);
+    }
+
+    .footer-contact {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      line-height: 1.8;
+    }
+
+    .footer-copyright {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.75rem;
+    }
+
+    .footer-wechat-title {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .footer-qrcode {
+      width: 100px;
+      height: 100px;
+      border-radius: 8px;
+    }
+
+    @keyframes glow {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 10px var(--glow-blue));
+      }
+
+      50% {
+        filter: drop-shadow(0 0 20px var(--glow-purple));
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.6;
+        transform: scale(0.95);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .stat-card {
+        min-width: 120px;
+        padding: 1rem 1.5rem;
+      }
+
+      .stat-value {
+        font-size: 1.75rem;
+      }
+
+      .stat-divider {
+        display: none;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+
+      .footer-right {
+        align-items: center;
+      }
+
+      .footer-contact {
+        text-align: center;
+      }
+    }
+
+    /* 服务模块 */
+    .services {
+      padding: 5rem 2rem;
+      background: var(--bg-secondary);
+    }
+
+    .about {
+      padding: 5rem 2rem;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      letter-spacing: 0.2em;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .service-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+      opacity: 0;
+      transform: scaleX(0);
+      transition: all 0.4s ease;
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .service-card:hover {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 40px var(--glow-blue), 0 10px 40px rgba(0, 0, 0, 0.3);
+      transform: translateY(-8px);
+    }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+      border-radius: 50%;
+      color: var(--bg-primary);
+      font-size: 1.5rem;
+    }
+
+    .service-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .services-more {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    .about-more {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    .more-link {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .more-link:hover {
+      color: var(--accent-purple);
+    }
+
+    /* 关于我们 */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .about-text p {
+      margin-bottom: 2rem;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-visual {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ripple-container {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      animation: rippleEffect 5s ease-out infinite;
+    }
+
+    .ripple-1 {
+      width: 120px;
+      height: 120px;
+      border-color: var(--accent-blue);
+      animation-delay: 0s;
+    }
+
+    .ripple-2 {
+      width: 200px;
+      height: 200px;
+      border-color: var(--accent-purple);
+      animation-delay: 1.25s;
+    }
+
+    .ripple-3 {
+      width: 280px;
+      height: 280px;
+      border-color: var(--accent-cyan);
+      animation-delay: 2.5s;
+    }
+
+    .ripple-4 {
+      width: 370px;
+      height: 370px;
+      border-color: rgba(0, 212, 255, 0.5);
+      animation-delay: 3.75s;
+    }
+
+    @keyframes rippleEffect {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+        box-shadow: 0 0 20px var(--accent-blue);
+      }
+
+      50% {
+        opacity: 0.4;
+        box-shadow: 0 0 40px var(--accent-purple);
+      }
+
+      100% {
+        transform: scale(1.1);
+        opacity: 0.1;
+        box-shadow: 0 0 10px var(--accent-cyan);
+      }
+    }
+
+    .text-orbit {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .float-wrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+    }
+
+    .float-qi {
+      animation: floatQi 28s ease-in-out infinite;
+    }
+
+    .float-qihe {
+      animation: floatQihe 32s ease-in-out infinite;
+    }
+
+    .float-qiyue {
+      animation: floatQiyue 18s ease-in-out infinite;
+    }
+
+    .float-qilian {
+      animation: floatQilian 25s ease-in-out infinite;
+    }
+
+    .orbit-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .text-qi {
+      color: var(--accent-blue);
+      text-shadow: 0 0 15px var(--accent-blue), 0 0 30px var(--accent-blue);
+      animation: selfSpin 6s linear infinite;
+    }
+
+    .text-qihe {
+      color: var(--accent-purple);
+      text-shadow: 0 0 15px var(--accent-purple), 0 0 30px var(--accent-purple);
+      animation: selfSpin 7s linear infinite reverse;
+    }
+
+    .text-qiyue {
+      color: var(--accent-cyan);
+      text-shadow: 0 0 15px var(--accent-cyan), 0 0 30px var(--accent-cyan);
+      animation: selfSpin 8s linear infinite;
+    }
+
+    .text-qilian {
+      color: rgba(0, 212, 255, 0.9);
+      text-shadow: 0 0 15px rgba(0, 212, 255, 0.8), 0 0 30px rgba(0, 212, 255, 0.6);
+      animation: selfSpin 5s linear infinite reverse;
+    }
+
+    @keyframes selfSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes floatQi {
+      0% {
+        transform: translate(-60px, -100px);
+      }
+
+      12% {
+        transform: translate(60px, -80px);
+      }
+
+      24% {
+        transform: translate(120px, -20px);
+      }
+
+      36% {
+        transform: translate(100px, 60px);
+      }
+
+      48% {
+        transform: translate(30px, 110px);
+      }
+
+      60% {
+        transform: translate(-80px, 80px);
+      }
+
+      72% {
+        transform: translate(-110px, 30px);
+      }
+
+      84% {
+        transform: translate(-90px, -50px);
+      }
+
+      100% {
+        transform: translate(-60px, -100px);
+      }
+    }
+
+    @keyframes floatQihe {
+      0% {
+        transform: translate(80px, -110px);
+      }
+
+      14% {
+        transform: translate(-40px, -90px);
+      }
+
+      28% {
+        transform: translate(-100px, 10px);
+      }
+
+      42% {
+        transform: translate(-60px, 70px);
+      }
+
+      56% {
+        transform: translate(40px, 120px);
+      }
+
+      70% {
+        transform: translate(110px, 50px);
+      }
+
+      84% {
+        transform: translate(70px, -30px);
+      }
+
+      100% {
+        transform: translate(80px, -110px);
+      }
+    }
+
+    @keyframes floatQiyue {
+      0% {
+        transform: translate(100px, 80px);
+      }
+
+      16% {
+        transform: translate(-30px, 120px);
+      }
+
+      32% {
+        transform: translate(-90px, 60px);
+      }
+
+      48% {
+        transform: translate(-60px, -40px);
+      }
+
+      64% {
+        transform: translate(30px, -100px);
+      }
+
+      80% {
+        transform: translate(100px, -20px);
+      }
+
+      92% {
+        transform: translate(60px, 40px);
+      }
+
+      100% {
+        transform: translate(100px, 80px);
+      }
+    }
+
+    @keyframes floatQilian {
+      0% {
+        transform: translate(-80px, 100px);
+      }
+
+      15% {
+        transform: translate(50px, 120px);
+      }
+
+      30% {
+        transform: translate(100px, 50px);
+      }
+
+      45% {
+        transform: translate(70px, -50px);
+      }
+
+      60% {
+        transform: translate(-40px, -110px);
+      }
+
+      75% {
+        transform: translate(-110px, -30px);
+      }
+
+      88% {
+        transform: translate(-70px, 60px);
+      }
+
+      100% {
+        transform: translate(-80px, 100px);
+      }
+    }
+
+    /* 底部二维码居中 */
+    .footer-right {
+      align-items: flex-end;
+    }
+
+    .footer-wechat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 768px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .about-visual {
+        height: 250px;
+      }
+
+      .ripple-container {
+        width: 240px;
+        height: 240px;
+      }
+
+      .ripple-1 {
+        width: 60px;
+        height: 60px;
+      }
+
+      .ripple-2 {
+        width: 100px;
+        height: 100px;
+      }
+
+      .ripple-3 {
+        width: 140px;
+        height: 140px;
+      }
+
+      .ripple-4 {
+        width: 200px;
+        height: 200px;
+      }
+
+      .text-orbit {
+        width: 220px;
+        height: 220px;
+      }
+
+      .orbit-text {
+        font-size: 0.9rem;
+      }
+
+      .footer-right {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <img src="logo.png" alt="契链科技">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">网站首页</a></li>
+        <li><a href="services.html">契链服务</a></li>
+        <li><a href="#">小金蝉债权</a></li>
+        <li><a href="#">版权存证</a></li>
+        <li><a href="news.html">新闻动态</a></li>
+        <li><a href="about.html">关于我们</a></li>
+        <li><a href="join.html">加入我们</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-canvas">
+      <canvas id="blockchainCanvas"></canvas>
+      <div class="gradient-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+
+      <h1 class="hero-title">
+        <span class="title-line">链上存证</span>
+        <span class="title-divider">·</span>
+        <span class="title-line title-highlight">可信处置</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        基于区块链技术的金融债权全生命周期管理平台
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-value" data-target="1000000">0</div>
+          <div class="stat-label">链上存证数量</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <div class="stat-value" data-target="99.8">0</div>
+          <div class="stat-label">处置成功率</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <div class="stat-value" data-target="500">0</div>
+          <div class="stat-label">服务机构</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary">
+          <span class="btn-text">立即体验</span>
+          <span class="btn-icon">→</span>
+        </button>
+        <button class="btn btn-secondary">
+          <span class="btn-text">了解更多</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 契链服务 -->
+  <section class="services">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">契链服务</h2>
+        <span class="section-subtitle">QILIAN SERVICES</span>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card" onclick="handleServiceClick('证书验证')">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+          </div>
+          <h3 class="service-title">证书验证</h3>
+          <p class="service-desc">包括对各种证书、证明的验证，如：各类专业技术资格证书、毕业证书、学位证书、成绩单等。</p>
+        </div>
+
+        <div class="service-card" onclick="handleServiceClick('原创保护')">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <path d="M16 10h-2v4h-4v-2h2l3 3 3-3z"></path>
+            </svg>
+          </div>
+          <h3 class="service-title">原创保护</h3>
+          <p class="service-desc">提供对原创内容的时间和内容证明，实现对原创成果的保护，如：拍摄的图片、原创的音乐、设计的商标等。</p>
+        </div>
+
+        <div class="service-card" onclick="handleServiceClick('三方公证')">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M15 12a3 3 0 1 0-6 0"></path>
+              <circle cx="12" cy="12" r="1"></circle>
+            </svg>
+          </div>
+          <h3 class="service-title">三方公证</h3>
+          <p class="service-desc">一般是对双方达成的协议进行第三方公证，如：合同、委托、遗嘱、借条、字据等。</p>
+        </div>
+
+        <div class="service-card" onclick="handleServiceClick('证据留存')">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+          <h3 class="service-title">证据留存</h3>
+          <p class="service-desc">对将来可能会用于证明的材料进行时间和内容的固定，如：文字、图像、图像、声音、视频、各种软件应用截屏等。</p>
+        </div>
+
+        <div class="service-card" onclick="handleServiceClick('内容见证')">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="14" rx="2"></rect>
+              <path d="M8 22l4-4 4 4"></path>
+              <circle cx="12" cy="9" r="1"></circle>
+            </svg>
+          </div>
+          <h3 class="service-title">内容见证</h3>
+          <p class="service-desc">作为第三方来证实曾经发出过的信息内容，如：通知、公告、声明、启事、函件、承诺等。</p>
+        </div>
+
+        <div class="service-card" onclick="handleServiceClick('时序证明')">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+          </div>
+          <h3 class="service-title">时序证明</h3>
+          <p class="service-desc">利用节点的时间和先后顺序来证明事件发生的次序，如：时间戳、排队、溯源等。</p>
+        </div>
+      </div>
+
+      <div class="services-more">
+        <a href="services.html" class="more-link">了解更多 ></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我们 -->
+  <section class="about">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">关于我们</h2>
+        <span class="section-subtitle">ABOUT US</span>
+      </div>
+
+      <div class="about-content">
+        <div class="about-text">
+          <p>
+            契链科技致力于建设一套透明开放、安全可信的链式电子公证体系——契链e证（QLEN）。契链e证（QLEN）使用创新的技术方案将电子信息特征存入哈希链中，并结合共信机制一起保证链上特征的真实和完整，最终在需要的时候利用真实和完整，最终在需要时利用链上特征实现对原电子信息的真实性和时空性核验。
+          </p>
+          <p>契链科技以电子公证为核心，以建立共信网络为宗旨，推动人类活动与网络更深层次的融合。</p>
+        </div>
+
+        <div class="about-visual">
+          <div class="ripple-container">
+            <div class="ripple ripple-1"></div>
+            <div class="ripple ripple-2"></div>
+            <div class="ripple ripple-3"></div>
+            <div class="ripple ripple-4"></div>
+            <div class="text-orbit">
+              <div class="float-wrapper float-qi">
+                <span class="orbit-text text-qi">契机</span>
+              </div>
+              <div class="float-wrapper float-qihe">
+                <span class="orbit-text text-qihe">契合</span>
+              </div>
+              <div class="float-wrapper float-qiyue">
+                <span class="orbit-text text-qiyue">契约</span>
+              </div>
+              <div class="float-wrapper float-qilian">
+                <span class="orbit-text text-qilian">契链</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-more">
+        <a href="about.html" class="more-link">了解更多 ></a>
+      </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-left">
+        <div class="footer-links">
+          <a href="#">契链e证</a>
+          <span>|</span>
+          <a href="#">服务协议</a>
+          <span>|</span>
+          <a href="#">隐私协议</a>
+        </div>
+        <div class="footer-contact">
+          <p>热线: 400-612-2019</p>
+          <p>深圳市福田区福田街道岗厦社区彩田路3069号星河世纪A栋2615</p>
+        </div>
+        <div class="footer-copyright">
+          <p>© 2019-2026 契链科技（深圳）有限公司 版权所有</p>
+          <p>粤公网安备44030502005401号 粤ICP备20043043号-2</p>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div class="footer-wechat">
+          <span class="footer-wechat-title">官方微信</span>
+          <img src="qilian.jpg" alt="官方微信二维码" class="footer-qrcode">
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleServiceClick(serviceName) {
+      const timestamp = new Date().toLocaleString('zh-CN', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      console.log(`[${timestamp}] 用户点击了服务卡片: ${serviceName}`);
+    }
+
+    class BlockchainAnimation {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.nodes = [];
+        this.connections = [];
+        this.animationId = null;
+        this.resize();
+        this.init();
+      }
+
+      resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      init() {
+        const nodeCount = Math.floor((this.canvas.width * this.canvas.height) / 15000);
+        this.nodes = [];
+
+        for (let i = 0; i < nodeCount; i++) {
+          this.nodes.push({
+            x: Math.random() * this.canvas.width,
+            y: Math.random() * this.canvas.height,
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: (Math.random() - 0.5) * 0.5,
+            radius: Math.random() * 2 + 1,
+            opacity: Math.random() * 0.5 + 0.3,
+            color: Math.random() > 0.5 ? '#00d4ff' : '#a855f7'
+          });
+        }
+      }
+
+      connectNodes() {
+        this.connections = [];
+        const maxDistance = 150;
+
+        for (let i = 0; i < this.nodes.length; i++) {
+          for (let j = i + 1; j < this.nodes.length; j++) {
+            const dx = this.nodes[i].x - this.nodes[j].x;
+            const dy = this.nodes[i].y - this.nodes[j].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < maxDistance) {
+              this.connections.push({
+                from: i,
+                to: j,
+                progress: Math.random(),
+                speed: 0.01 + Math.random() * 0.02
+              });
+            }
+          }
+        }
+      }
+
+      draw() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        this.connections.forEach(conn => {
+          const from = this.nodes[conn.from];
+          const to = this.nodes[conn.to];
+
+          this.ctx.beginPath();
+          this.ctx.moveTo(from.x, from.y);
+          this.ctx.lineTo(to.x, to.y);
+          this.ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 + conn.progress * 0.2})`;
+          this.ctx.lineWidth = 0.5;
+          this.ctx.stroke();
+
+          conn.progress += conn.speed;
+          if (conn.progress > 1) conn.progress = 0;
+
+          const px = from.x + (to.x - from.x) * conn.progress;
+          const py = from.y + (to.y - from.y) * conn.progress;
+
+          this.ctx.beginPath();
+          this.ctx.arc(px, py, 2, 0, Math.PI * 2);
+          this.ctx.fillStyle = from.color;
+          this.ctx.shadowColor = from.color;
+          this.ctx.shadowBlur = 10;
+          this.ctx.fill();
+          this.ctx.shadowBlur = 0;
+        });
+
+        this.nodes.forEach(node => {
+          const gradient = this.ctx.createRadialGradient(
+            node.x, node.y, 0,
+            node.x, node.y, node.radius * 8
+          );
+          gradient.addColorStop(0, `${node.color}40`);
+          gradient.addColorStop(1, 'transparent');
+
+          this.ctx.beginPath();
+          this.ctx.arc(node.x, node.y, node.radius * 8, 0, Math.PI * 2);
+          this.ctx.fillStyle = gradient;
+          this.ctx.fill();
+
+          this.ctx.beginPath();
+          this.ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+          this.ctx.fillStyle = node.color;
+          this.ctx.shadowColor = node.color;
+          this.ctx.shadowBlur = 15;
+          this.ctx.fill();
+          this.ctx.shadowBlur = 0;
+        });
+      }
+
+      update() {
+        this.nodes.forEach(node => {
+          node.x += node.vx;
+          node.y += node.vy;
+
+          if (node.x < 0 || node.x > this.canvas.width) node.vx *= -1;
+          if (node.y < 0 || node.y > this.canvas.height) node.vy *= -1;
+        });
+
+        if (Math.random() < 0.02) {
+          this.connectNodes();
+        }
+
+        this.draw();
+        this.animationId = requestAnimationFrame(() => this.update());
+      }
+
+      start() {
+        this.connectNodes();
+        this.update();
+      }
+
+      stop() {
+        if (this.animationId) {
+          cancelAnimationFrame(this.animationId);
+        }
+      }
+    }
+
+    function animateNumbers() {
+      const statValues = document.querySelectorAll('.stat-value');
+
+      statValues.forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function update(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeProgress = 1 - Math.pow(1 - progress, 4);
+          const currentValue = target * easeProgress;
+
+          if (target >= 1000) {
+            el.textContent = Math.floor(currentValue).toLocaleString();
+          } else {
+            el.textContent = currentValue.toFixed(1);
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          }
+        }
+
+        requestAnimationFrame(update);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('blockchainCanvas');
+      const animation = new BlockchainAnimation(canvas);
+      animation.start();
+
+      window.addEventListener('resize', () => {
+        animation.resize();
+        animation.init();
+        animation.connectNodes();
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateNumbers();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      const heroContent = document.querySelector('.hero-content');
+      if (heroContent) {
+        observer.observe(heroContent);
+      }
+    });
+  </script>
+</body>
+
+</html>
